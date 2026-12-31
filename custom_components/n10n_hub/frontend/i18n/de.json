@@ -71,7 +71,7 @@
     "Actions": "Aktionen",
     "Button text": "Button-Text",
     "Buttons in notifications and what they do": "Buttons in Benachrichtigungen und was sie auslösen",
-    "Buttons shown in notifications. Categories choose their default buttons; a call can choose others.": "Buttons in Benachrichtigungen. Kategorien legen ihre Standard-Buttons fest; ein Aufruf kann andere wählen.",
+    "Buttons shown in notifications. Notification profiles add them; a call can add others or replace them.": "Buttons in Benachrichtigungen. Benachrichtigungsprofile fügen sie hinzu; ein Aufruf kann weitere hinzufügen oder sie ersetzen.",
     "Clear everywhere afterwards": "Danach überall entfernen",
     "Clears everywhere": "Entfernt überall",
     "Empty = everyone.": "Leer = alle.",

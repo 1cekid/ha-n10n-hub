@@ -34,7 +34,7 @@ KINDS = ("category", "profile", "device", "notification_profile", "action", "pro
 ACTION_TYPES = ("event", "uri", "reply")
 
 
-class MigratingStore(Store):
+class _MigratingStore(Store):
     """Store that migrates older data with migrations.py (Home Assistant runs this once)."""
 
     async def _async_migrate_func(self, old_major_version: int, old_minor_version: int, old_data: dict) -> dict:
@@ -45,7 +45,7 @@ class NotificationStore:
     """Holds profiles, categories, devices, subscriptions, active messages and history."""
 
     def __init__(self, hass: HomeAssistant) -> None:
-        self._store: Store = MigratingStore(hass, STORAGE_VERSION, STORAGE_KEY)
+        self._store: Store = _MigratingStore(hass, STORAGE_VERSION, STORAGE_KEY)
         self._history_store: Store = Store(hass, STORAGE_HISTORY_VERSION, STORAGE_HISTORY_KEY)
         self.settings: dict[str, Any] = dict(DEFAULT_SETTINGS)
         self.profiles: dict[str, dict[str, Any]] = {}

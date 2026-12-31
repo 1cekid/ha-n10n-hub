@@ -3,3 +3,6 @@
 # release; it needs Python 3.14). The integration itself requires Home Assistant 2026.11.
 pytest-homeassistant-custom-component==0.13.375
 home-assistant-frontend==20260930.5
+# pip does not apply Home Assistant's package constraints; newer versions break the plugin's
+# autouse Bluetooth fixture (it patches habluetooth.util.recover_adapter). Same pin as HA 2026.10.4.
+habluetooth==7.1.2

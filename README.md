@@ -3,12 +3,9 @@
 Category-based notifications with subscriptions per person or standalone device.
 
 ## Installation
-Copy `custom_components/n10n_hub` to `config/custom_components/` (or add this repository to HACS as a custom repository), restart Home Assistant and add the integration. The sidebar then shows **Notifications** (admins only).
+Copy `custom_components/n10n_hub` to `config/custom_components/` (or add this repository to HACS as a custom repository), restart Home Assistant and add the integration. The sidebar then shows **n10n Hub** (admins only).
 
 There is nothing to enter during setup; everything is configured in the panel. The integration works locally: it reacts to calls and to the companion app's events and polls nothing.
-
-## Renamed from Notification Subscription
-Formerly `notification_subscription`. To move: install n10n Hub, restart and add it under *Settings → Devices & services*. On its first start it takes over the stored data, devices and entities (entity IDs, names and areas stay) and removes the old entry. A notification lists the places in your YAML configuration that still use the old name: `notification_subscription.send`/`.clear`, the event `notification_subscription_proxy` and blueprint paths. Change them to `n10n_hub`, then remove the old integration's folder (or its HACS entry) and `blueprints/script/notification_subscription`.
 
 ## Removal
 Delete the integration under *Settings → Devices & services*. Its entities and devices go with it; the configuration stays in `.storage/n10n_hub*` until you delete those files. Remove the folder from `custom_components` (or the repository in HACS) and restart. Copied script blueprints in `blueprints/script/n10n_hub/` are kept.
