@@ -7,12 +7,6 @@ Copy `custom_components/n10n_hub` to `config/custom_components/` (or add this re
 
 There is nothing to enter during setup; everything is configured in the panel. The integration works locally: it reacts to calls and to the companion app's events and polls nothing.
 
-## Renamed from Notification Subscription
-Formerly `notification_subscription`. To move:
-1. Remove only the old integration's files (in HACS: *Remove*, or delete `custom_components/notification_subscription`). Do **not** delete its entry under *Settings → Devices & services*: n10n Hub takes over its devices and entities from there.
-2. Install n10n Hub, restart and add it under *Settings → Devices & services*. On its first start it takes over the stored data, devices and entities (entity IDs, names and areas stay) and removes the old entry.
-3. A notification lists the places in your YAML configuration that still use the old name: `notification_subscription.send`/`.clear`, the event `notification_subscription_proxy` and blueprint paths. Change them to `n10n_hub`, then delete `blueprints/script/notification_subscription`.
-
 ## Removal
 Delete the integration under *Settings → Devices & services*. Its entities and devices go with it; the configuration stays in `.storage/n10n_hub*` until you delete those files. Remove the folder from `custom_components` (or the repository in HACS) and restart. Copied script blueprints in `blueprints/script/n10n_hub/` are kept.
 
