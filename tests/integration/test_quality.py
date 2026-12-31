@@ -7,9 +7,9 @@ from homeassistant import config_entries
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.exceptions import ServiceValidationError
 
-from custom_components.notification_subscription.const import DOMAIN, subscription_key
-from custom_components.notification_subscription.diagnostics import async_get_config_entry_diagnostics
-from custom_components.notification_subscription.manager import get_manager
+from custom_components.n10n_hub.const import DOMAIN, subscription_key
+from custom_components.n10n_hub.diagnostics import async_get_config_entry_diagnostics
+from custom_components.n10n_hub.manager import get_manager
 
 
 async def test_config_flow_creates_one_entry(hass):
@@ -48,7 +48,7 @@ async def test_diagnostics_leave_out_message_texts(hass, entry):
 async def test_entity_names_are_translated(hass, entry):
     assert hass.states.get("event.category_door_notification").name == "Category Door Notification"
     assert hass.states.get("button.category_door_clear").name == "Category Door Clear"
-    assert hass.states.get("sensor.notification_subscription_last_notification")
+    assert hass.states.get("sensor.n10n_hub_last_notification")
 
 
 async def test_errors_are_translated(hass, entry):
@@ -94,7 +94,7 @@ async def test_panel_settings_and_errors(hass, hass_ws_client, hass_admin_user, 
 async def test_debug_log_follows_a_message(hass, entry, caplog):
     import logging
 
-    caplog.set_level(logging.DEBUG, logger="custom_components.notification_subscription")
+    caplog.set_level(logging.DEBUG, logger="custom_components.n10n_hub")
     manager = get_manager(hass)
     pixel = next(iter(manager.store.devices))
     manager.store.profiles["android"]["title_template"] = "! {{ title }}"

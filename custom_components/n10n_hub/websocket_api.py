@@ -27,7 +27,7 @@ DEFAULT_DEVICE_ICON = "mdi:devices"  # placeholder for standalone devices withou
 def _manager(hass: HomeAssistant) -> NotificationManager:
     manager = get_manager(hass)
     if manager is None:
-        raise ValueError("Notification Subscription is not set up")
+        raise ValueError("n10n Hub is not set up")
     return manager
 
 

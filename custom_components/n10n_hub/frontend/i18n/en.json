@@ -119,7 +119,7 @@
     "New proxy": "New proxy",
     "Runs when the proxy is called. Variables: message, title, target, data, extra, proxy, name, service.": "Runs when the proxy is called. Variables: message, title, target, data, extra, proxy, name, service.",
     "Notify services for other integrations, passed on to a Home Assistant action": "Notify services for other integrations, passed on to a Home Assistant action",
-    "Every call fires the event notification_subscription_proxy and runs the Home Assistant action with message, title, target and data, as the other integration sent them. Map them there, e.g. with notification_subscription.send, or hand them to a script made from the blueprint “Notification proxy”.": "Every call fires the event notification_subscription_proxy and runs the Home Assistant action with message, title, target and data, as the other integration sent them. Map them there, e.g. with notification_subscription.send, or hand them to a script made from the blueprint “Notification proxy”.",
+    "Every call fires the event n10n_hub_proxy and runs the Home Assistant action with message, title, target and data, as the other integration sent them. Map them there, e.g. with n10n_hub.send, or hand them to a script made from the blueprint “Notification proxy”.": "Every call fires the event n10n_hub_proxy and runs the Home Assistant action with message, title, target and data, as the other integration sent them. Map them there, e.g. with n10n_hub.send, or hand them to a script made from the blueprint “Notification proxy”.",
     "Runs after the button was tapped. Variables: action, action_name, notification_id, category, person, device, device_id, tag, reply_text, message, title. A script made from the blueprint “Notification action” takes them as fields.": "Runs after the button was tapped. Variables: action, action_name, notification_id, category, person, device, device_id, tag, reply_text, message, title. A script made from the blueprint “Notification action” takes them as fields.",
     "Shown in the notification. Empty = the name.": "Shown in the notification. Empty = the name.",
     "Reset to default": "Reset to default",
@@ -260,8 +260,8 @@
     "config": {
       "step": {
         "user": {
-          "title": "Notification Subscription",
-          "description": "Set up Notification Subscription. Everything else is configured in the admin panel (sidebar: Notifications)."
+          "title": "n10n Hub",
+          "description": "Set up n10n Hub. Everything else is configured in the admin panel (sidebar: Notifications)."
         }
       },
       "abort": {
@@ -359,7 +359,7 @@
     },
     "exceptions": {
       "not_set_up": {
-        "message": "Notification Subscription is not set up"
+        "message": "n10n Hub is not set up"
       },
       "unknown_category": {
         "message": "Unknown notification category: {ref}"

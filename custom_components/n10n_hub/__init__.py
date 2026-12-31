@@ -1,4 +1,4 @@
-"""Notification Subscription: category-based notifications with per-person and per-device subscriptions."""
+"""n10n Hub: category-based notifications with per-person and per-device subscriptions."""
 
 from __future__ import annotations
 
@@ -18,6 +18,7 @@ from homeassistant.helpers.typing import ConfigType
 
 from .const import DOMAIN, PANEL_URL_PATH, STATIC_URL, SUBENTRY_CATEGORIES, SUBENTRY_SUBSCRIBERS
 from .devices import async_move_devices_to_subentries, async_setup_device_cleanup, is_obsolete, wanted_identifiers
+from .legacy import async_copy_legacy_storage, async_move_legacy_entry, async_report_usages
 from .manager import NotificationManager
 from .services import async_register_services, async_setup_send_schema
 from .store import NotificationStore
@@ -44,12 +45,16 @@ def _frontend_hash() -> str:
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    copied = await async_copy_legacy_storage(hass)  # one-time move from the old name
     store = NotificationStore(hass)
     await store.async_load()
     manager = NotificationManager(hass, store)
     await manager.async_start()
     entry.runtime_data = manager
     manager.subentry_ids = await _async_ensure_subentries(hass, entry)
+    moved = await async_move_legacy_entry(hass, entry, manager.subentry_ids)
+    if copied or moved:
+        await async_report_usages(hass)
     async_move_devices_to_subentries(hass, entry, manager.subentry_ids)
     entry.async_on_unload(entry.add_update_listener(_async_entry_updated))
     entry.async_on_unload(await async_setup_send_schema(hass, manager))
@@ -60,7 +65,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=PANEL_URL_PATH,
-        webcomponent_name="notification-subscription-panel",
+        webcomponent_name="n10n-hub-panel",
         sidebar_title="Notifications",
         sidebar_icon="mdi:bell-cog",
         # A hash of the panel files busts the browser and app cache after every change.

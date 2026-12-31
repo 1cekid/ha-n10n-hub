@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-FRONTEND = Path(__file__).resolve().parent.parent / "custom_components" / "notification_subscription" / "frontend"
+FRONTEND = Path(__file__).resolve().parent.parent / "custom_components" / "n10n_hub" / "frontend"
 source = (FRONTEND / "panel.js").read_text()
 # t("..."), plus texts passed as labels/titles that the panel translates via t() internally
 

@@ -9,7 +9,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "notification_subscription"
+ROOT = Path(__file__).resolve().parent.parent / "custom_components" / "n10n_hub"
 spec = importlib.util.spec_from_file_location("ns_params", ROOT / "params.py")
 params = importlib.util.module_from_spec(spec)
 import sys
@@ -57,7 +57,7 @@ lines = [
     "      required: true",
     "      selector:",
     "        entity:",
-    "          integration: notification_subscription",
+    "          integration: n10n_hub",
     "          domain: event",
     "    message:",
     "      required: true",
@@ -100,7 +100,7 @@ lines += [
     "      required: true",
     "      selector:",
     "        entity:",
-    "          integration: notification_subscription",
+    "          integration: n10n_hub",
     "          domain: event",
     "          multiple: true",
     "    tag:",

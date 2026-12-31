@@ -1,13 +1,13 @@
-"""Constants for Notification Subscription."""
+"""Constants for n10n Hub."""
 
-DOMAIN = "notification_subscription"
+DOMAIN = "n10n_hub"
 
 STORAGE_KEY = DOMAIN
 STORAGE_HISTORY_KEY = f"{DOMAIN}.history"
 STORAGE_VERSION = 8  # bump together with a step in migrations.py
 STORAGE_HISTORY_VERSION = 1
 
-PANEL_URL_PATH = "notification-subscription"
+PANEL_URL_PATH = "n10n-hub"
 STATIC_URL = f"/{DOMAIN}_static"
 
 SIGNAL_CHANGED = f"{DOMAIN}_changed"

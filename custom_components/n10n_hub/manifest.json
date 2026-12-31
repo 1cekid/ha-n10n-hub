@@ -1,6 +1,6 @@
 {
-  "domain": "notification_subscription",
-  "name": "Notification Subscription",
+  "domain": "n10n_hub",
+  "name": "n10n Hub",
   "after_dependencies": [
     "group",
     "media_source",
@@ -17,10 +17,10 @@
     "http",
     "panel_custom"
   ],
-  "documentation": "https://github.com/1cekid/ha-notification-subscription",
+  "documentation": "https://github.com/1cekid/ha-n10n-hub",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/1cekid/ha-notification-subscription/issues",
+  "issue_tracker": "https://github.com/1cekid/ha-n10n-hub/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "0.5.0"

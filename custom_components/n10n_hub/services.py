@@ -1,4 +1,4 @@
-"""Actions: notification_subscription.send and notification_subscription.clear."""
+"""Actions: n10n_hub.send and n10n_hub.clear."""
 
 from __future__ import annotations
 

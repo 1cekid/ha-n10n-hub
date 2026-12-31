@@ -8,9 +8,9 @@ from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.event import async_track_state_change_event
 
-from custom_components.notification_subscription.const import DOMAIN, subscription_key
-from custom_components.notification_subscription.manager import get_manager
-from custom_components.notification_subscription.profiles import seed_profiles
+from custom_components.n10n_hub.const import DOMAIN, subscription_key
+from custom_components.n10n_hub.manager import get_manager
+from custom_components.n10n_hub.profiles import seed_profiles
 
 
 @pytest.fixture
@@ -177,7 +177,7 @@ async def test_migrates_stored_data(hass, hass_storage):
     lg["options"]["title"]["field"] = "message:prefix"
     for key in ("title_template", "message_template"):
         lg.pop(key)
-    hass_storage["notification_subscription"] = {"version": 7, "key": "notification_subscription", "data": {
+    hass_storage["n10n_hub"] = {"version": 7, "key": "n10n_hub", "data": {
         "profiles": {"lg_tv": lg},
     }}
     entry = MockConfigEntry(domain=DOMAIN, data={})
@@ -302,9 +302,9 @@ async def test_devices_are_notified_concurrently(hass, setup):
 async def test_panel_url_carries_content_hash(hass, setup):
     from homeassistant.components.frontend import DATA_PANELS
 
-    from custom_components.notification_subscription import _frontend_hash
+    from custom_components.n10n_hub import _frontend_hash
 
-    panel = hass.data[DATA_PANELS]["notification-subscription"]
+    panel = hass.data[DATA_PANELS]["n10n-hub"]
     assert panel.config["_panel_custom"]["module_url"].endswith(f"panel.js?v={_frontend_hash()}")
 
 
@@ -322,7 +322,7 @@ async def test_log_level_setting_controls_the_integration_logger(hass, setup, ca
     import logging
 
     manager, _, _ = setup
-    package_logger = logging.getLogger("custom_components.notification_subscription")
+    package_logger = logging.getLogger("custom_components.n10n_hub")
     for level, expected in (("error", logging.ERROR), ("debug", logging.DEBUG), ("info", logging.INFO)):
         manager.store.update_settings({"log_level": level})
         manager.apply_log_level()
@@ -477,7 +477,7 @@ async def test_devices_of_deleted_category_and_subscriber_are_removed(hass, setu
 
 async def test_leftover_devices_removed_on_start_and_deletable(hass, setup):
     from homeassistant.helpers import device_registry as dr
-    from custom_components.notification_subscription import async_remove_config_entry_device
+    from custom_components.n10n_hub import async_remove_config_entry_device
 
     entry = hass.config_entries.async_entries(DOMAIN)[0]
     registry = dr.async_get(hass)
@@ -746,7 +746,7 @@ async def test_proxy_notify_service_fires_event_and_runs_the_action(hass, setup)
     manager, phone, _ = setup
     store = manager.store
     events, ran = [], async_mock_service(hass, "test", "ran")
-    hass.bus.async_listen(f"{DOMAIN}_proxy", lambda ev: events.append(ev.data))
+    hass.bus.async_listen(f"{DOMAIN}_proxy", callback(lambda ev: events.append(ev.data)))
     store.upsert("proxy", {"name": "Kid 1", "service": "notify.kid1_proxy"})
     manager.async_changed()
     assert hass.services.has_service("notify", "kid1_proxy")
@@ -759,7 +759,7 @@ async def test_proxy_notify_service_fires_event_and_runs_the_action(hass, setup)
 
     assert await async_setup_component(hass, "script", {"script": {"map_kid": {"use_blueprint": {
         "path": f"{DOMAIN}/notification_proxy.yaml",
-        "input": {"actions": [{"action": "notification_subscription.send", "data": {
+        "input": {"actions": [{"action": "n10n_hub.send", "data": {
             "category": "door", "message": "{{ message }}", "title": "{{ title }}", "tag": "{{ data.tag }}"}}]},
     }}}})
     store.upsert("proxy", {"id": "kid_1", "name": "Kid 1", "service": "kid1_proxy", "ha_action": [

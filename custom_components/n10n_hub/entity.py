@@ -14,7 +14,7 @@ from .manager import NotificationManager
 
 
 def hub_device() -> DeviceInfo:
-    return DeviceInfo(identifiers={(DOMAIN, HUB)}, name="Notification Subscription")
+    return DeviceInfo(identifiers={(DOMAIN, HUB)}, name="n10n Hub")
 
 
 class NSEntity(Entity):

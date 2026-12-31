@@ -617,7 +617,7 @@ class NotificationManager:
             self._log("debug", "Running the Home Assistant action of '%s' with %s", item["name"], variables)
             sequence = await async_validate_actions_config(self.hass, cv.SCRIPT_SCHEMA(item["ha_action"]))
             script = Script(
-                self.hass, sequence, f"Notification Subscription {item['name']}", DOMAIN,
+                self.hass, sequence, f"n10n Hub {item['name']}", DOMAIN,
                 script_mode=SCRIPT_MODE_PARALLEL, logger=_LOGGER,
             )
             await script.async_run(variables, context)
