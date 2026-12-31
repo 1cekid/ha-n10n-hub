@@ -1,4 +1,4 @@
-/* Notification Subscription admin panel.
+/* n10n Hub admin panel.
  *
  * Plain web component without build step. It uses Home Assistant's own elements (ha-form, ha-selector,
  * ha-switch, ha-icon-button, ha-button, ...) so it looks and behaves like the built-in settings pages.
@@ -91,7 +91,7 @@ const GROUP_NAMES = {
 };
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
-class NotificationSubscriptionPanel extends HTMLElement {
+class N10nHubPanel extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -151,7 +151,7 @@ class NotificationSubscriptionPanel extends HTMLElement {
   }
 
   async ws(type, extra = {}) {
-    return this._hass.callWS({ type: `notification_subscription/${type}`, ...extra });
+    return this._hass.callWS({ type: `n10n_hub/${type}`, ...extra });
   }
 
   async _load() {
@@ -175,7 +175,7 @@ class NotificationSubscriptionPanel extends HTMLElement {
   }
 
   navigate(path, replace = false) {
-    const prefix = this._route?.prefix || "/notification-subscription";
+    const prefix = this._route?.prefix || "/n10n-hub";
     const url = `${prefix}${path ? `/${path}` : ""}`;
     if (!this._route) return (this.route = { prefix, path: `/${path}` });
     history[replace ? "replaceState" : "pushState"](null, "", url);
@@ -273,7 +273,7 @@ class NotificationSubscriptionPanel extends HTMLElement {
     this._binds = [];
     let html;
     if (!this.s) {
-      html = this.toolbar("Notification Subscription") + `<div class="content">${this.error ? `<ha-alert alert-type="error">${esc(this.error)}</ha-alert>` : ""}</div>`;
+      html = this.toolbar("n10n Hub") + `<div class="content">${this.error ? `<ha-alert alert-type="error">${esc(this.error)}</ha-alert>` : ""}</div>`;
     } else {
       const [page, id, sub] = this._path;
       const fn = {
@@ -308,7 +308,7 @@ class NotificationSubscriptionPanel extends HTMLElement {
       <div class="badge" style="background:${s.color}">${this.icon(s.icon)}</div>
       <div class="main"><div class="primary">${esc(this.t(s.title))}</div><div class="secondary">${esc(this.t(s.text))}</div></div>
       <ha-icon class="chevron" icon="mdi:chevron-right"></ha-icon></div>`).join("");
-    return this.page("Notification Subscription", `<ha-card>${rows}</ha-card>`);
+    return this.page("n10n Hub", `<ha-card>${rows}</ha-card>`);
   }
 
   /** A navigation row. primary/secondary are plain text (escaped here); chips/actions are HTML built by helpers. */
@@ -458,7 +458,7 @@ class NotificationSubscriptionPanel extends HTMLElement {
       { name: "name", label: "Name", required: true, selector: { text: {} } },
       { name: "service", label: "Notify service", required: true, helper: "Becomes notify.<name>, e.g. kid1_proxy.", selector: { text: { prefix: "notify." } } },
     ];
-    const help = this._help.has("proxy") ? `<div class="intro" style="margin:0 16px 8px">${esc(this.t("Every call fires the event notification_subscription_proxy and runs the Home Assistant action with message, title, target and data, as the other integration sent them. Map them there, e.g. with notification_subscription.send, or hand them to a script made from the blueprint “Notification proxy”."))}</div>` : "";
+    const help = this._help.has("proxy") ? `<div class="intro" style="margin:0 16px 8px">${esc(this.t("Every call fires the event n10n_hub_proxy and runs the Home Assistant action with message, title, target and data, as the other integration sent them. Map them there, e.g. with n10n_hub.send, or hand them to a script made from the blueprint “Notification proxy”."))}</div>` : "";
     const body = `<ha-card><div class="opt-head" style="padding:0 4px 0 16px"><span class="name">${this.t("Proxy")}</span>${this.helpButton("proxy")}</div>${help}
       <div class="form">${this.form(schema, p, 'data-form="main"')}</div></ha-card>
       <ha-card><div class="opt-head" style="padding:0 4px 0 16px"><span class="name">${this.t("Home Assistant action")}</span>${this.helpButton("proxy_action")}</div>
@@ -849,4 +849,4 @@ class NotificationSubscriptionPanel extends HTMLElement {
   }
 }
 
-customElements.define("notification-subscription-panel", NotificationSubscriptionPanel);
+customElements.define("n10n-hub-panel", N10nHubPanel);

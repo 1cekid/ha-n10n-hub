@@ -1,4 +1,4 @@
-"""Notification Subscription: category-based notifications with per-person and per-device subscriptions."""
+"""n10n Hub: category-based notifications with per-person and per-device subscriptions."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=PANEL_URL_PATH,
-        webcomponent_name="notification-subscription-panel",
+        webcomponent_name="n10n-hub-panel",
         sidebar_title="Notifications",
         sidebar_icon="mdi:bell-cog",
         # A hash of the panel files busts the browser and app cache after every change.

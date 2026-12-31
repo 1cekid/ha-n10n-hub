@@ -1,14 +1,14 @@
 blueprint:
   name: Notification proxy
   description: >-
-    Script for a proxy of Notification Subscription. Call it from the proxy's
+    Script for a proxy of n10n Hub. Call it from the proxy's
     Home Assistant action and hand over what was sent: {{ message }},
     {{ title }}, {{ data }} and so on.
     In the script the values are available as {{ message }}, {{ title }},
     {{ data }} and so on. Typically it sends on with
-    notification_subscription.send.
+    n10n_hub.send.
   domain: script
-  source_url: https://github.com/1cekid/ha-notification-subscription/blob/main/custom_components/notification_subscription/blueprints/notification_proxy.yaml
+  source_url: https://github.com/1cekid/ha-n10n-hub/blob/main/custom_components/n10n_hub/blueprints/notification_proxy.yaml
   input:
     actions:
       name: Actions

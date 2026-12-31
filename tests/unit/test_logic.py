@@ -2,8 +2,8 @@
 import jinja2
 import pytest
 
-from custom_components.notification_subscription import migrations, params, profiles, resolver
-from custom_components.notification_subscription.const import subscription_key
+from custom_components.n10n_hub import migrations, params, profiles, resolver
+from custom_components.n10n_hub.const import subscription_key
 
 SEED = profiles.seed_profiles()
 ANDROID, LG = SEED["android"], SEED["lg_tv"]

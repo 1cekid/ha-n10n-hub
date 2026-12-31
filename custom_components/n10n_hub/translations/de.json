@@ -2,8 +2,8 @@
   "config": {
     "step": {
       "user": {
-        "title": "Notification Subscription",
-        "description": "Notification Subscription einrichten. Alles Weitere wird im Admin-Panel konfiguriert (Seitenleiste: Notifications)."
+        "title": "n10n Hub",
+        "description": "n10n Hub einrichten. Alles Weitere wird im Admin-Panel konfiguriert (Seitenleiste: Notifications)."
       }
     },
     "abort": {
@@ -49,7 +49,7 @@
   },
   "exceptions": {
     "not_set_up": {
-      "message": "Notification Subscription ist nicht eingerichtet"
+      "message": "n10n Hub ist nicht eingerichtet"
     },
     "unknown_category": {
       "message": "Unbekannte Benachrichtigungskategorie: {ref}"

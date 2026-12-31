@@ -27,7 +27,7 @@ jobs:
       - name: Panel translation keys
         run: python scripts/check_i18n.py
       - name: Panel syntax
-        run: node --check custom_components/notification_subscription/frontend/panel.js
+        run: node --check custom_components/n10n_hub/frontend/panel.js
       - name: Unit tests
         run: python -m pytest tests/unit
       - name: Integration tests
