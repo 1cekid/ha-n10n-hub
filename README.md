@@ -3,7 +3,7 @@
 Category-based notifications with subscriptions per person or standalone device.
 
 ## Installation
-Copy `custom_components/n10n_hub` to `config/custom_components/` (or add this repository to HACS as a custom repository), restart Home Assistant and add the integration. The sidebar then shows **Notifications** (admins only).
+Copy `custom_components/n10n_hub` to `config/custom_components/` (or add this repository to HACS as a custom repository), restart Home Assistant and add the integration. The sidebar then shows **n10n Hub** (admins only).
 
 There is nothing to enter during setup; everything is configured in the panel. The integration works locally: it reacts to calls and to the companion app's events and polls nothing.
 

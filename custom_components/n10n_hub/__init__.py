@@ -61,7 +61,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         hass,
         frontend_url_path=PANEL_URL_PATH,
         webcomponent_name="n10n-hub-panel",
-        sidebar_title="Notifications",
+        sidebar_title="n10n Hub",
         sidebar_icon="mdi:bell-cog",
         # A hash of the panel files busts the browser and app cache after every change.
         module_url=f"{STATIC_URL}/panel.js?v={await hass.async_add_executor_job(_frontend_hash)}",
