@@ -19,7 +19,7 @@ const SECTIONS = [
 ];
 
 const CSS = `
-:host{display:block;background:var(--primary-background-color);color:var(--primary-text-color);min-height:100vh;
+:host{display:block;background:var(--primary-background-color);color:var(--primary-text-color);min-height:100%;
   font-family:var(--ha-font-family-body,Roboto,sans-serif);-webkit-font-smoothing:antialiased}
 .toolbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:4px;height:var(--header-height,56px);
   padding:0 4px;box-sizing:border-box;background:var(--app-header-background-color,var(--primary-color));
@@ -129,9 +129,17 @@ class N10nHubPanel extends HTMLElement {
       this._draft = null;
       this._help.clear();
       if (this.s) this._render();
-      // A new page starts at the top, not at the previous page's scroll position.
-      this.scrollIntoView({ block: "start" });
+      this._scrollToTop();
     }
+  }
+
+  /** A new page starts at the top. Only resets scroll positions: scrollIntoView would also move
+   * the app's own layout and push the toolbar under the status bar (safe area) in the companion app. */
+  _scrollToTop() {
+    for (let el = this; el; el = el.parentElement || el.getRootNode()?.host) {
+      if (el.scrollTop) el.scrollTop = 0;
+    }
+    if (document.scrollingElement) document.scrollingElement.scrollTop = 0;
   }
 
   get lang() { return (this._hass?.language || "en").startsWith("de") ? "de" : "en"; }
@@ -413,7 +421,7 @@ class N10nHubPanel extends HTMLElement {
         `${this.t("Visible to")}: ${a.visible_to.length ? a.visible_to.map((x) => this.audienceName(x)).join(", ") : this.t("Everyone")}`].filter(Boolean).join(" · "),
       path: `actions/${a.id}`,
     })).join("");
-    return this.page(this.t("Actions"), `<div class="intro">${this.t("Buttons shown in notifications. Categories choose their default buttons; a call can choose others.")}</div>
+    return this.page(this.t("Actions"), `<div class="intro">${this.t("Buttons shown in notifications. Notification profiles add them; a call can add others or replace them.")}</div>
       <ha-card>${rows || `<div class="empty">${this.t("No entries")}</div>`}</ha-card>`,
       { back: "", fab: this.fab("Add", "mdi:plus", 'data-act="nav" data-path="actions/new"') });
   }
