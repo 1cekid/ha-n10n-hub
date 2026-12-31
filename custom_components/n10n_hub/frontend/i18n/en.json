@@ -11,7 +11,7 @@
     "Behaviour": "Behaviour",
     "Button text": "Button text",
     "Buttons in notifications and what they do": "Buttons in notifications and what they do",
-    "Buttons shown in notifications. Categories choose their default buttons; a call can choose others.": "Buttons shown in notifications. Categories choose their default buttons; a call can choose others.",
+    "Buttons shown in notifications. Notification profiles add them; a call can add others or replace them.": "Buttons shown in notifications. Notification profiles add them; a call can add others or replace them.",
     "Clear command (message)": "Clear command (message)",
     "Clear everywhere afterwards": "Clear everywhere afterwards",
     "By the clear action": "by the clear action",
